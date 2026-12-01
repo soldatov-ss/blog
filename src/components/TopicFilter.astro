@@ -1,8 +1,7 @@
 ---
-// The topic filter: All, the five most-used topics, then every topic behind an "All N topics" disclosure.
-// On a tag page that topic is selected, and joins the row if it isn't one of the five.
+// The topic filter: All and the five most-used topics, then an "All N topics" button that reveals the rest
+// in the same row and goes away. On a tag page that topic is selected, and joins the five if it isn't one of them.
 import { type Post, postsTagged, tagLabel, tagsOf, tagUrl } from '../posts';
-import TagList from './TagList.astro';
 
 interface Props {
 	posts: Post[];
@@ -13,6 +12,7 @@ const { posts, current } = Astro.props;
 const tags = tagsOf(posts);
 const top = [...tags].sort((a, b) => postsTagged(posts, b).length - postsTagged(posts, a).length).slice(0, 5);
 if (current && !top.includes(current)) top.push(current);
+const rest = tags.filter((tag) => !top.includes(tag));
 ---
 
 <nav class="topics" aria-label="Topics">
@@ -29,9 +29,35 @@ if (current && !top.includes(current)) top.push(current);
 				</a>
 			</li>
 		))}
+		{rest.map((tag) => (
+			<li class="topics__more">
+				<a class="chip" href={tagUrl(tag)}>
+					{tagLabel(tag)}
+				</a>
+			</li>
+		))}
+		{rest.length > 0 && (
+			<li class="topics__toggle" hidden>
+				<button class="btn" type="button">
+					All {tags.length} topics
+				</button>
+			</li>
+		)}
 	</ul>
-	<details class="topics__all">
-		<summary class="btn">All {tags.length} topics</summary>
-		<TagList tags={tags} current={current} label="All topics" />
-	</details>
 </nav>
+
+<script>
+	// Collapse the extra topics behind the button; without JavaScript every topic simply shows.
+	for (const nav of document.querySelectorAll<HTMLElement>('.topics')) {
+		const toggle = nav.querySelector<HTMLElement>('.topics__toggle');
+		if (!toggle) continue;
+		nav.classList.add('is-collapsed');
+		toggle.hidden = false;
+		toggle.querySelector('button')!.addEventListener('click', () => {
+			nav.classList.remove('is-collapsed');
+			toggle.remove();
+			// Keep keyboard focus in the list: move it to the first topic that just appeared.
+			nav.querySelector<HTMLElement>('.topics__more a')?.focus();
+		});
+	}
+</script>

@@ -264,7 +264,7 @@ Ivory, plum, rose and gold: a warm, low-saturation palette with one action colou
 A single centred container, 1080px at most, with a fluid gutter of 20 to 32px. Pages are one column with two exceptions: essay list rows and the article body.
 
 - **Essay list row:** date (124px), then title and summary (summary capped at 640px), then read time right-aligned (110px). At 760px and below the read time joins the date on one line above the title.
-- **Article:** a 220px left rail and a reading column with a 64px gap. Prose is capped at 680px. Code blocks may run to 796px so long lines fit. The rail holds "All essays" beside the title and the contents list beside the body; the contents list stays in view while scrolling.
+- **Article:** a 220px left rail and a reading column with a 64px gap. The column is 680px, roughly 70 characters, and everything in it shares that width: title, lede, prose and code blocks (long lines scroll). The rail holds "All essays" beside the title and the contents list beside the body; the contents list stays in view while scrolling.
 - **At 900px and below:** the rail disappears. The contents list becomes a closed "On this page · 9 sections" disclosure above the body. The home corner shapes are hidden.
 - **At 520px and below:** the RSS link leaves the header (it stays in the footer). The topic filter becomes one row that scrolls sideways.
 - **Rhythm:** 24px between paragraphs, 56px above a section heading, 72 to 80px between page sections.
