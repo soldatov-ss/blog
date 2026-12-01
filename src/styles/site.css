@@ -159,8 +159,9 @@ main:focus {
 	cursor: pointer;
 	transition: background-color 0.15s;
 }
+/* Half-strength blush keeps the rose label above 4.5:1 while hovered. */
 .btn:hover {
-	background: var(--rose-blush);
+	background: color-mix(in srgb, var(--rose-blush) 50%, var(--surface-canvas));
 }
 .btn[hidden] {
 	display: none;
@@ -200,7 +201,9 @@ main:focus {
 	box-shadow: none;
 }
 
-/* ---------- Page frame: the weave at the top and bottom edges, flat canvas in the middle ---------- */
+/* ---------- Page frame: the weave at the top and bottom edges, flat canvas in the middle ----------
+   The stops are in px, never %, so on a short page the middle still stays flat: the bottom band reaches up to
+   the footer and no further, so the last block of content (the RSS box, a row's date) never sits on the weave. */
 .sr-page {
 	position: relative;
 	isolation: isolate;
@@ -222,23 +225,11 @@ main:focus {
 	);
 	-webkit-mask:
 		var(--weave) 0 0 / 10px 10px,
-		linear-gradient(
-			#000 0,
-			#000 120px,
-			transparent min(440px, 40%),
-			transparent max(calc(100% - 300px), 60%),
-			#000 calc(100% - 110px)
-		);
+		linear-gradient(#000 0, #000 120px, transparent 440px, transparent calc(100% - 150px), #000 calc(100% - 40px));
 	-webkit-mask-composite: source-in;
 	mask:
 		var(--weave) 0 0 / 10px 10px,
-		linear-gradient(
-			#000 0,
-			#000 120px,
-			transparent min(440px, 40%),
-			transparent max(calc(100% - 300px), 60%),
-			#000 calc(100% - 110px)
-		);
+		linear-gradient(#000 0, #000 120px, transparent 440px, transparent calc(100% - 150px), #000 calc(100% - 40px));
 	mask-composite: intersect;
 }
 .page {
@@ -594,6 +585,9 @@ main > .page-head + * {
 .essay-row:hover .essay-row__title {
 	color: var(--rose);
 }
+.essay-row__series {
+	margin-top: var(--space-2);
+}
 .essay-row__summary {
 	max-width: 640px;
 	margin: 6px 0 0;
@@ -836,13 +830,17 @@ main > .page-head + * {
 	margin-bottom: var(--space-8);
 }
 .series__head {
+	display: grid;
+	gap: 2px;
+	margin: 0;
+}
+.series__head > * {
 	margin: 0;
 }
 .series__name {
 	font: 500 18px/1.4 var(--font-sans);
-	letter-spacing: 0;
-	text-transform: none;
 	color: var(--ink);
+	text-wrap: balance;
 }
 .series__all summary {
 	width: fit-content;
@@ -1233,6 +1231,11 @@ main > .page-head + * {
 .sr-code__copy:hover {
 	color: var(--ink);
 }
+.sr-code pre,
+.prose code {
+	/* Code shows the characters a reader copies: no >= drawn as ≥, no == as ═. */
+	font-variant-ligatures: none;
+}
 .sr-code pre {
 	margin: 0;
 	padding: 18px 0 20px;
@@ -1269,7 +1272,8 @@ main > .page-head + * {
 	padding-inline: 20px;
 }
 .sr-code .ln--hl {
-	background: color-mix(in srgb, var(--rose-blush) 60%, transparent);
+	/* Lighter than the block, not darker, so rose and gold tokens keep 4.5:1 on a highlighted line. */
+	background: color-mix(in srgb, var(--rose-blush) 40%, var(--surface-card));
 	box-shadow: inset 2px 0 var(--rose);
 }
 

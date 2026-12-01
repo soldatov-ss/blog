@@ -25,7 +25,9 @@ const TAG_LABELS: Record<string, string> = {
 	drf: 'DRF',
 	'e2e-testing': 'E2E testing',
 	oidc: 'OIDC',
+	opensearch: 'OpenSearch',
 	sso: 'SSO',
+	uv: 'uv',
 };
 /** Tags are slugs (`access-control`); this is how a reader sees them (`Access control`). */
 export const tagLabel = (tag: string) => TAG_LABELS[tag] ?? tag[0].toUpperCase() + tag.slice(1).replaceAll('-', ' ');

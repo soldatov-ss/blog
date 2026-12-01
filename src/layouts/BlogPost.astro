@@ -108,14 +108,14 @@ const next = series.length ? series[part + 1] : walkArchive ? newer : undefined;
 		<div class="article__body">
 			{series.length > 0 && (
 				<nav class="series" aria-labelledby="series-title">
-					<p class="label meta series__head">
-						<span>
-							Part {part + 1} of {series.length}
-						</span>
-						<span class="series__name" id="series-title">
+					<div class="series__head">
+						<p class="series__name" id="series-title">
 							{post.data.series!.name}
-						</span>
-					</p>
+						</p>
+						<p class="label">
+							Part {part + 1} of {series.length}
+						</p>
+					</div>
 					<ol class="chips">
 						{series.map((p, i) => (
 							<li>
@@ -172,10 +172,6 @@ const next = series.length ? series[part + 1] : walkArchive ? newer : undefined;
 
 		<footer class="article__end">
 			<Divider />
-			<div class="end-tags">
-				{tags.length > 0 && <TagList tags={tags} />}
-				<Share title={title} />
-			</div>
 			{(prev || next) && (
 				<nav class="more" aria-label={series.length ? 'More in this series' : 'More essays'}>
 					{prev && (
@@ -192,6 +188,10 @@ const next = series.length ? series[part + 1] : walkArchive ? newer : undefined;
 					)}
 				</nav>
 			)}
+			<div class="end-tags">
+				{tags.length > 0 && <TagList tags={tags} />}
+				<Share title={title} />
+			</div>
 			{related.length > 0 && (
 				<nav class="related" aria-labelledby="related-title">
 					<h2 class="headline" id="related-title">

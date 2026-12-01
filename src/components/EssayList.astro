@@ -1,6 +1,6 @@
 ---
 // Essay rows: date, then title and summary, then read time on the right. Used on home, /blog/ and tag pages.
-import { type Post, postUrl, readingMinutes } from '../posts';
+import { getPosts, type Post, postUrl, readingMinutes, seriesOf } from '../posts';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -11,6 +11,12 @@ interface Props {
 
 const { posts, level = 2 } = Astro.props;
 const Heading = `h${level}` as 'h2' | 'h3';
+// A series part says so in the list, so its six parts don't read as six unrelated essays.
+const all = await getPosts();
+const partOf = (post: Post) => {
+	const series = seriesOf(all, post);
+	return series.length ? `Part ${post.data.series!.part} of ${series.length} · ${post.data.series!.name}` : undefined;
+};
 ---
 
 <ol class="essays">
@@ -24,6 +30,7 @@ const Heading = `h${level}` as 'h2' | 'h3';
 					<a href={postUrl(post)}>{post.data.title}</a>
 				</Heading>
 				<p class="essay-row__summary">{post.data.description}</p>
+				{partOf(post) && <p class="label essay-row__series">{partOf(post)}</p>}
 			</div>
 			<p class="label essay-row__time">{readingMinutes(post)} min read</p>
 		</li>
