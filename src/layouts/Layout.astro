@@ -1,35 +1,58 @@
 ---
-// Every page uses the Sirene design system (sirene-design-system/). Nav → slot → Footer.
-import '../../sirene-design-system/tokens.css';
-import '../../sirene-design-system/components/bundle.css';
+// Every page uses Sirene (DESIGN.md): the weave frames header and footer; the middle of the page is flat canvas.
+import '../styles/tokens.css';
 import '../styles/site.css';
 import BaseHead from '../components/BaseHead.astro';
 import type { ComponentProps } from 'astro/types';
 import Footer from '../components/Footer.astro';
 import Nav from '../components/Nav.astro';
 
-type Props = ComponentProps<typeof BaseHead>;
+type Props = ComponentProps<typeof BaseHead> & {
+	/** The home page: the corner shapes, and discs behind the header buttons. */
+	home?: boolean;
+	/** Article pages have the floating Top button, so the footer drops its "Back to top" link. */
+	topButton?: boolean;
+};
+
+const { home = false, topButton = false, ...head } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead {...Astro.props} />
+		<BaseHead {...head} />
 	</head>
-	<body class="sr" id="top">
+	<body id="top">
 		<a class="skip-link" href="#main">
 			Skip to content
 		</a>
-		<!-- The tweed (Sirene PageBackground) frames header and footer; everything on it is a sewn-on patch. -->
-		<div class="sr-page">
-			<div class="page nav-wrap">
+		<div class:list={['sr-page', { 'sr-page--home': home }]}>
+			{home && (
+				<div class="corner" aria-hidden="true">
+					<svg viewBox="0 0 460 400">
+						<circle cx="330" cy="40" r="150" fill="var(--shape-blush)" />
+						<circle cx="470" cy="-10" r="190" fill="var(--shape-rose)" opacity="0.9" />
+						<circle cx="480" cy="250" r="110" fill="var(--shape-wine)" />
+						<circle
+							cx="470"
+							cy="-10"
+							r="270"
+							fill="none"
+							stroke="var(--thread)"
+							stroke-width="2"
+							stroke-dasharray="7 5"
+						/>
+					</svg>
+				</div>
+			)}
+			<div class="page">
 				<Nav />
 			</div>
 			<main class="page" id="main" tabindex="-1">
 				<slot />
 			</main>
-			<div class="page footer-wrap">
-				<Footer />
+			<div class="page">
+				<Footer backToTop={!topButton} />
 			</div>
 		</div>
 		<script>

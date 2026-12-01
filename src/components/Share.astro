@@ -1,5 +1,5 @@
 ---
-// Share line at the end of an article: Copy link, plus the device share sheet where the browser has one.
+// Share row at the end of an essay: a label, Copy link, plus the device share sheet where the browser has one.
 // Without a share sheet (most desktop browsers) it falls back to plain links to each network's share page,
 // so no third-party scripts or trackers load either way.
 interface Props {
@@ -17,11 +17,14 @@ const targets = [
 ];
 ---
 
-<section class="share" aria-label="Share this essay" data-url={url} data-title={Astro.props.title}>
-	<button class="sr-btn sr-btn--outline share__copy" type="button">
+<section class="share" aria-labelledby="share-label" data-url={url} data-title={Astro.props.title}>
+	<p class="label" id="share-label">
+		Share this essay
+	</p>
+	<button class="btn share__copy" type="button">
 		Copy link
 	</button>
-	<button class="sr-btn sr-btn--outline share__native" type="button" hidden>
+	<button class="btn share__native" type="button" hidden>
 		Share…
 	</button>
 	<span class="share__networks">
@@ -32,7 +35,7 @@ const targets = [
 			</a>
 		))}
 	</span>
-	<span class="sr-meta share__status" role="status"></span>
+	<span class="label share__status" role="status"></span>
 </section>
 
 <script>

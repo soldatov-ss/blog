@@ -8,7 +8,7 @@ export const SITE_TAGLINE = 'Changing software that people already rely on';
 
 // Main sections, shown in the Nav.
 export const NAV_LINKS = [
-	{ href: '/blog', label: 'Articles' },
+	{ href: '/blog', label: 'Essays' },
 	{ href: '/projects', label: 'Projects' },
 	{ href: '/about', label: 'About' },
 ];
@@ -30,7 +30,7 @@ export const SOCIAL_LINKS = [
 ];
 
 // Theme vocabulary, shared by the pre-paint restore (BaseHead) and the toggle (Nav).
-// Must match the [data-theme] selectors in sirene-design-system/tokens.css.
+// Must match the [data-theme] selectors in src/styles/tokens.css.
 export const THEME_KEY = 'theme';
 export const DAY_THEME = 'silk';
 export const NIGHT_THEME = 'coliseum';

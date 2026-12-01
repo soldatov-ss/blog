@@ -1,29 +1,30 @@
 ---
-// Sirene header: sirene-design-system/components/Nav. The floret button is the site mark and the home link.
+// Sirene header: the bare floret (home link), three menu links, RSS and the theme toggle. Not sticky, no name.
 import { NAV_LINKS } from '../consts';
+import Floret from './Floret.astro';
 
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/');
-const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+// Tag pages belong to the Essays section.
+const isActive = (href: string) =>
+	pathname === href || pathname.startsWith(`${href}/`) || (href === '/blog' && pathname.startsWith('/tags/'));
 ---
 
-<header class="sr-header">
-	<a class="sr-header__home" href="/" aria-label="Home">
-		<svg viewBox="0 0 22 22" aria-hidden="true">
-			<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-				<path d="M11 2c2.4 2.6 2.4 5.4 0 8-2.4-2.6-2.4-5.4 0-8zM11 20c-2.4-2.6-2.4-5.4 0-8 2.4 2.6 2.4 5.4 0 8zM2 11c2.6-2.4 5.4-2.4 8 0-2.6 2.4-5.4 2.4-8 0zM20 11c-2.6 2.4-5.4 2.4-8 0 2.6-2.4 5.4-2.4 8 0z"></path>
-			</g>
-			<circle cx="11" cy="11" r="1.6" fill="var(--coral)"></circle>
-		</svg>
+<header class="site-header">
+	<a class="site-header__home" href="/" aria-label="Home">
+		<Floret size={30} />
 	</a>
-	<nav class="sr-header__links" aria-label="Main">
+	<nav class="site-header__links" aria-label="Main">
 		{NAV_LINKS.map(({ href, label }) => (
 			<a href={href} aria-current={isActive(href) ? 'page' : undefined}>
 				{label}
 			</a>
 		))}
 	</nav>
-	<div class="sr-header__tools">
-		<button class="sr-icon-btn" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
+	<div class="site-header__tools">
+		<a class="site-header__rss" href="/rss.xml">
+			RSS
+		</a>
+		<button class="icon-btn" id="theme-toggle" type="button" aria-label="Dark theme" aria-pressed="false">
 			<svg class="moon" viewBox="0 0 18 18" aria-hidden="true">
 				<path
 					d="M14.5 11.2A6 6 0 0 1 6.8 3.5a6 6 0 1 0 7.7 7.7z"

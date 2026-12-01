@@ -4,11 +4,11 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title={`Page not found · ${SITE_TITLE}`} description="This page doesn’t exist." noindex>
-	<header class="sr-article-head">
-		<h1 class="sr-display">This seam came loose</h1>
-		<p class="sr-lede">Nothing lives at this address. The page may have moved, or the link has a typo.</p>
+	<header class="page-head">
+		<h1 class="display">This seam came loose</h1>
+		<p class="lede">Nothing lives at this address. The page may have moved, or the link has a typo.</p>
 		<div class="loose-seam" role="presentation">
-			<div class="sr-seam"></div>
+			<div class="stitch"></div>
 			<svg viewBox="0 0 96 40" aria-hidden="true">
 				<path
 					d="M0 1C20 1 30 3 34 11s-5 19 9 21 25-9 21-17-15-4-11 8c3 9 18 14 39 12"
@@ -20,11 +20,11 @@ import Layout from '../layouts/Layout.astro';
 			</svg>
 		</div>
 	</header>
-	<div class="sr-article-head actions">
-		<a class="sr-btn sr-btn--primary" href="/blog/">
-			Browse the articles
+	<div class="actions">
+		<a class="btn" href="/blog/">
+			Browse the essays
 		</a>
-		<a class="sr-btn sr-btn--outline" href="/">
+		<a class="btn" href="/">
 			Go to the home page
 		</a>
 	</div>

@@ -1,0 +1,37 @@
+---
+// The topic filter: All, the five most-used topics, then every topic behind an "All N topics" disclosure.
+// On a tag page that topic is selected, and joins the row if it isn't one of the five.
+import { type Post, postsTagged, tagLabel, tagsOf, tagUrl } from '../posts';
+import TagList from './TagList.astro';
+
+interface Props {
+	posts: Post[];
+	current?: string;
+}
+
+const { posts, current } = Astro.props;
+const tags = tagsOf(posts);
+const top = [...tags].sort((a, b) => postsTagged(posts, b).length - postsTagged(posts, a).length).slice(0, 5);
+if (current && !top.includes(current)) top.push(current);
+---
+
+<nav class="topics" aria-label="Topics">
+	<ul class="chips">
+		<li>
+			<a class="chip" href="/blog/" aria-current={current ? undefined : 'page'}>
+				All
+			</a>
+		</li>
+		{top.map((tag) => (
+			<li>
+				<a class="chip" href={tagUrl(tag)} aria-current={tag === current ? 'page' : undefined}>
+					{tagLabel(tag)}
+				</a>
+			</li>
+		))}
+	</ul>
+	<details class="topics__all">
+		<summary class="btn">All {tags.length} topics</summary>
+		<TagList tags={tags} current={current} label="All topics" />
+	</details>
+</nav>

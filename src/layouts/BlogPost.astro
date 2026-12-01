@@ -1,5 +1,6 @@
 ---
-// Sirene article: ArticleHeader → series → contents → prose (CodeBlock) → tags → share → more essays → RSS.
+// Sirene article: a 220px rail ("All essays", then the contents) beside the reading column (header → stitch →
+// series → body → end). At 900px and below the rail goes and the contents become an "On this page" disclosure.
 import type { MarkdownHeading } from 'astro';
 import Divider from '../components/Divider.astro';
 import FormattedDate from '../components/FormattedDate.astro';
@@ -25,6 +26,7 @@ const { title, description, pubDate, updatedDate, tags, canonicalUrl } = post.da
 // Contents lists the h2 sections; posts structured in h3s (fewer than three h2s) list those instead.
 const h2s = headings.filter((heading) => heading.depth === 2);
 const sections = h2s.length > 2 ? h2s : headings.filter((heading) => heading.depth === 3);
+const hasContents = sections.length > 2;
 // Inside a series, the end-of-article links walk the series. Outside one, related essays replace the
 // archive's older/newer links, which stay only for posts with nothing related.
 const part = series.findIndex((p) => p.id === post.id);
@@ -40,81 +42,58 @@ const next = series.length ? series[part + 1] : walkArchive ? newer : undefined;
 	modified={updatedDate}
 	markdown={markdownUrl(post)}
 	canonical={canonicalUrl}
+	topButton
 >
-	<header class="sr-article-head">
-		<h1 class="sr-display">{title}</h1>
-		<p class="sr-lede">{description}</p>
-		<div class="sr-byline">
-			<a class="byline-author" href="/about/" rel="author">
-				{SITE_TITLE}
+	<div class="article">
+		<div class="rail rail--head">
+			<a class="rail-back" href="/blog/">
+				<svg
+					viewBox="0 0 14 14"
+					aria-hidden="true"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+				>
+					<path d="M12 7H2M6 3 2 7l4 4" />
+				</svg>
+				All essays
 			</a>
-			<span class="sr-meta">
-				· <FormattedDate date={pubDate} />
-			</span>
-			<span class="sr-meta">· {readingMinutes(post)} min read</span>
-			{updatedDate && (
-				<span class="sr-meta">
-					· Updated <FormattedDate date={updatedDate} />
-				</span>
-			)}
 		</div>
-		{canonicalUrl && (
-			<p class="original">
-				Originally published on <a href={canonicalUrl}>{new URL(canonicalUrl).hostname.replace(/^www\./, '')}</a>
-			</p>
-		)}
-		<hr class="sr-seam" />
-	</header>
 
-	{series.length > 0 && (
-		<nav class="series" aria-labelledby="series-title">
-			<p class="series__head">
-				<span class="sr-meta">
-					Part {part + 1} of {series.length}
+		<header class="article__head">
+			<h1 class="display">{title}</h1>
+			<p class="lede">{description}</p>
+			<p class="label meta article__meta">
+				<a class="byline-author" href="/about/" rel="author">
+					{SITE_TITLE}
+				</a>
+				<span>
+					<FormattedDate date={pubDate} />
 				</span>
-				<span class="series__name" id="series-title">
-					{post.data.series!.name}
-				</span>
+				<span>{readingMinutes(post)} min read</span>
+				{updatedDate && (
+					<span>
+						Updated <FormattedDate date={updatedDate} />
+					</span>
+				)}
 			</p>
-			{/* Each part is a numbered panel sewn into a strip; the current one is filled. */}
-			<ol class="series__panels">
-				{series.map((p, i) => (
-					<li>
-						<a
-							href={postUrl(p)}
-							title={p.data.title}
-							aria-label={`Part ${i + 1}: ${p.data.title}`}
-							aria-current={p.id === post.id ? 'page' : undefined}
-						>
-							{i + 1}
-						</a>
-					</li>
-				))}
-			</ol>
-			<details class="series__all">
-				<summary>All parts</summary>
-				<ol>
-					{series.map((p) => (
-						<li>
-							{p.id === post.id ? (
-								<span aria-current="page">{p.data.title}</span>
-							) : (
-								<a href={postUrl(p)}>{p.data.title}</a>
-							)}
-						</li>
-					))}
-				</ol>
-			</details>
-		</nav>
-	)}
+			{canonicalUrl && (
+				<p class="original">
+					Originally published on <a href={canonicalUrl}>{new URL(canonicalUrl).hostname.replace(/^www\./, '')}</a>
+				</p>
+			)}
+		</header>
 
-	<div class="article-body">
-		{sections.length > 2 && (
-			<nav class="toc-wrap" aria-label="Contents">
-				<details class="toc" id="contents">
-					<summary>
-						Contents <span class="toc__count">{sections.length} sections</span>
-					</summary>
+		<div class="stitch article__stitch" role="presentation"></div>
+
+		{hasContents && (
+			<aside class="rail rail--body">
+				<nav class="toc-rail" aria-labelledby="toc-rail-label">
+					<p class="label" id="toc-rail-label">
+						On this page
+					</p>
 					<ol>
 						{sections.map((heading) => (
 							<li>
@@ -122,63 +101,170 @@ const next = series.length ? series[part + 1] : walkArchive ? newer : undefined;
 							</li>
 						))}
 					</ol>
-				</details>
-			</nav>
+				</nav>
+			</aside>
 		)}
-		<article class="sr-prose">
-			<slot />
-		</article>
-	</div>
-	{sections.length > 2 && (
-		<a class="toc-return" href="#contents" hidden>
-			<svg viewBox="0 0 18 18" aria-hidden="true">
-				<path d="M4 5h10M4 9h10M4 13h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-			</svg>
-			Contents
-		</a>
-	)}
-	<script>
-		// Contents: an open rail in the left margin on wide screens, a collapsed list under the byline otherwise.
-		// The rail marks the section being read; on narrow screens a "Contents" button returns to the list.
-		const toc = document.querySelector<HTMLDetailsElement>('#contents');
-		if (toc) {
-			const wide = matchMedia('(min-width: 1200px)');
-			const fit = () => (toc.open = wide.matches);
-			fit();
-			wide.addEventListener('change', fit);
 
-			const links = new Map(
-				[...toc.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [decodeURIComponent(a.hash.slice(1)), a]),
+		<div class="article__body">
+			{series.length > 0 && (
+				<nav class="series" aria-labelledby="series-title">
+					<p class="label meta series__head">
+						<span>
+							Part {part + 1} of {series.length}
+						</span>
+						<span class="series__name" id="series-title">
+							{post.data.series!.name}
+						</span>
+					</p>
+					<ol class="chips">
+						{series.map((p, i) => (
+							<li>
+								<a
+									class="chip"
+									href={postUrl(p)}
+									title={p.data.title}
+									aria-label={`Part ${i + 1}: ${p.data.title}`}
+									aria-current={p.id === post.id ? 'page' : undefined}
+								>
+									{i + 1}
+								</a>
+							</li>
+						))}
+					</ol>
+					<details class="series__all">
+						<summary>All parts</summary>
+						<ol>
+							{series.map((p) => (
+								<li>
+									{p.id === post.id ? (
+										<span aria-current="page">{p.data.title}</span>
+									) : (
+										<a href={postUrl(p)}>{p.data.title}</a>
+									)}
+								</li>
+							))}
+						</ol>
+					</details>
+				</nav>
+			)}
+
+			{hasContents && (
+				<details class="toc-mobile">
+					<summary>
+						On this page <span class="label">· {sections.length} sections</span>
+					</summary>
+					<nav aria-label="On this page">
+						<ol>
+							{sections.map((heading) => (
+								<li>
+									<a href={`#${heading.slug}`}>{heading.text}</a>
+								</li>
+							))}
+						</ol>
+					</nav>
+				</details>
+			)}
+
+			<article class="prose">
+				<slot />
+			</article>
+		</div>
+
+		<footer class="article__end">
+			<Divider />
+			<div class="end-tags">
+				{tags.length > 0 && <TagList tags={tags} />}
+				<Share title={title} />
+			</div>
+			{(prev || next) && (
+				<nav class="more" aria-label={series.length ? 'More in this series' : 'More essays'}>
+					{prev && (
+						<a class="more__link" href={postUrl(prev)}>
+							<span class="label">{series.length ? `Previous · part ${part}` : 'Older essay'}</span>
+							<span class="title more__title">{prev.data.title}</span>
+						</a>
+					)}
+					{next && (
+						<a class="more__link" href={postUrl(next)}>
+							<span class="label">{series.length ? `Next · part ${part + 2}` : 'Newer essay'}</span>
+							<span class="title more__title">{next.data.title}</span>
+						</a>
+					)}
+				</nav>
+			)}
+			{related.length > 0 && (
+				<nav class="related" aria-labelledby="related-title">
+					<h2 class="headline" id="related-title">
+						Related essays
+					</h2>
+					{related.map((p) => (
+						<a class="more__link" href={postUrl(p)}>
+							<span class="title more__title">{p.data.title}</span>
+							<span class="more__summary">{p.data.description}</span>
+						</a>
+					))}
+				</nav>
+			)}
+			<section class="rss-box" aria-labelledby="rss-title">
+				<div>
+					<h2 class="title rss-box__title" id="rss-title">
+						New essays, whenever they’re ready
+					</h2>
+					<p>Follow along in any feed reader. No tracking, no email needed.</p>
+				</div>
+				<a class="btn" href="/rss.xml">
+					RSS feed
+				</a>
+			</section>
+		</footer>
+	</div>
+
+	<a class="top-btn" href="#top" aria-label="Back to top">
+		<svg viewBox="0 0 18 18" aria-hidden="true">
+			<path
+				d="M9 14V4M4.5 8.5 9 4l4.5 4.5"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.5"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+			></path>
+		</svg>
+	</a>
+	<script>
+		// The Top button shows once the reader has scrolled down a screen.
+		const top = document.querySelector<HTMLElement>('.top-btn')!;
+		const update = () => top.classList.toggle('is-shown', scrollY > innerHeight);
+		addEventListener('scroll', update, { passive: true });
+		update();
+
+		// Contents: mark the section being read, in the rail and in the phone disclosure.
+		const lists = document.querySelectorAll('.toc-rail, .toc-mobile');
+		if (lists.length) {
+			const ids = [...document.querySelectorAll<HTMLAnchorElement>('.toc-rail a, .toc-mobile a')].map((a) =>
+				decodeURIComponent(a.hash.slice(1)),
 			);
-			const targets = [...links.keys()].map((id) => document.getElementById(id)).filter((el) => el !== null);
-			let current: HTMLAnchorElement | undefined;
+			const targets = [...new Set(ids)].map((id) => document.getElementById(id)).filter((el) => el !== null);
+			let current: string | undefined;
 			const mark = () => {
 				// The current section is the last heading above the top third of the viewport.
 				const line = innerHeight / 3;
-				const above = targets.filter((el) => el.getBoundingClientRect().top < line).at(-1);
-				const link = above && links.get(above.id);
-				if (link === current) return;
-				current?.removeAttribute('aria-current');
-				link?.setAttribute('aria-current', 'location');
-				current = link;
+				const id = targets.filter((el) => el.getBoundingClientRect().top < line).at(-1)?.id;
+				if (id === current) return;
+				current = id;
+				for (const a of document.querySelectorAll<HTMLAnchorElement>('.toc-rail a, .toc-mobile a')) {
+					if (id && decodeURIComponent(a.hash.slice(1)) === id) a.setAttribute('aria-current', 'location');
+					else a.removeAttribute('aria-current');
+				}
 			};
 			addEventListener('scroll', mark, { passive: true });
 			mark();
-
-			// The button shows once Contents has scrolled away, and steps aside when the article's end comes into view.
-			const back = document.querySelector<HTMLAnchorElement>('.toc-return')!;
-			const end = document.querySelector('.article-end')!;
-			const seen = new Map<Element, IntersectionObserverEntry>();
-			const watch = new IntersectionObserver((entries) => {
-				for (const entry of entries) seen.set(entry.target, entry);
-				const list = seen.get(toc);
-				const passed = list && !list.isIntersecting && list.boundingClientRect.top < 0;
-				back.hidden = !passed || !!seen.get(end)?.isIntersecting;
-			});
-			watch.observe(toc);
-			watch.observe(end);
-			back.addEventListener('click', () => (toc.open = true));
 		}
+		// Picking a section from the phone disclosure closes it.
+		const mobile = document.querySelector<HTMLDetailsElement>('.toc-mobile');
+		mobile?.addEventListener('click', (event) => {
+			if ((event.target as Element).closest('a')) mobile.open = false;
+		});
 	</script>
 	<dialog class="zoom" aria-label="Full-size image"></dialog>
 	<script>
@@ -201,55 +287,9 @@ const next = series.length ? series[part + 1] : walkArchive ? newer : undefined;
 				dialog.showModal();
 			});
 		};
-		for (const img of document.querySelectorAll<HTMLImageElement>('.sr-prose img')) {
+		for (const img of document.querySelectorAll<HTMLImageElement>('.prose img')) {
 			if (img.complete) wrap(img);
 			else img.addEventListener('load', () => wrap(img), { once: true });
 		}
 	</script>
-
-	<footer class="article-end">
-		<Divider />
-		{(prev || next) && (
-			<nav class="more" aria-label={series.length ? 'More in this series' : 'More essays'}>
-				{prev && (
-					<a class="more__link" href={postUrl(prev)}>
-						<span class="sr-meta">{series.length ? `Previous: part ${part}` : 'Older'}</span>
-						<span class="sr-subheading">{prev.data.title}</span>
-					</a>
-				)}
-				{next && (
-					<a class="more__link more__link--newer" href={postUrl(next)}>
-						<span class="sr-meta">{series.length ? `Next: part ${part + 2}` : 'Newer'}</span>
-						<span class="sr-subheading">{next.data.title}</span>
-					</a>
-				)}
-			</nav>
-		)}
-		{related.length > 0 && (
-			<nav class="related" aria-labelledby="related-title">
-				<h2 class="sr-heading" id="related-title">
-					Related essays
-				</h2>
-				{related.map((p) => (
-					<a class="more__link" href={postUrl(p)}>
-						<span class="sr-subheading">{p.data.title}</span>
-						<span class="related__excerpt">{p.data.description}</span>
-					</a>
-				))}
-			</nav>
-		)}
-		<section class="subscribe" aria-labelledby="subscribe-title">
-			<h2 class="sr-heading" id="subscribe-title">
-				New essays, whenever they’re ready
-			</h2>
-			<p>Follow along in any feed reader. No tracking, no email needed.</p>
-			<a class="sr-btn sr-btn--outline" href="/rss.xml">
-				RSS feed
-			</a>
-		</section>
-		<div class="article-foot">
-			{tags.length > 0 && <TagList tags={tags} />}
-			<Share title={title} />
-		</div>
-	</footer>
 </Layout>

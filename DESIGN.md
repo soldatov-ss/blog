@@ -1,99 +1,106 @@
 ---
 name: Sirene
-description: The page is cloth; seams, patches and gold thread hold a quiet editorial blog together.
+description: The visual system of Serhii Soldatov's software blog. A cloth page, gold stitching, one leather patch.
 colors:
-  rose: 'light-dark(#a8435a, #ef94a2)'
-  on-rose: 'light-dark(#fffaf3, #1b1117)'
-  rose-blush: 'light-dark(#f3d3cf, #4a2632)'
-  teal: 'light-dark(#24686a, #80c9c2)'
-  gold: 'light-dark(#86601c, #e2bb6a)'
-  thread: 'light-dark(#a37632, #c99a4c)'
-  coral: 'light-dark(#e58a73, #d97a66)'
-  surface-canvas: 'light-dark(#faf4ec, #1b1117)'
-  surface-card: 'light-dark(#fffaf3, #251820)'
-  surface-tint: 'light-dark(#f3e6dc, #33212b)'
-  ink: 'light-dark(#2c1822, #f7ece3)'
-  ink-soft: 'light-dark(#5a4250, #dcc7c9)'
-  ink-muted: 'light-dark(#745d6a, #ab949d)'
-  hairline: 'light-dark(#e8d8c6, #3d2a33)'
-  focus-ring: 'light-dark(#a8435a, #ef94a2)'
+  # Silk (light theme, the default)
+  surface-canvas: '#faf4ec'
+  surface-card: '#fffaf3'
+  surface-tint: '#f3e6dc'
+  ink: '#2c1822'
+  ink-body: '#432c39'
+  ink-muted: '#745d6a'
+  rose: '#a8435a'
+  on-rose: '#fffaf3'
+  rose-blush: '#f3d3cf'
+  thread: '#a37632'
+  gold: '#86601c'
+  teal: '#24686a'
+  coral: '#e58a73'
+  hairline: '#e8d8c6'
+  surface-leather: '#2a151e'
+  on-leather: '#f7ece3'
+  on-leather-soft: '#e6d6d5'
+  on-leather-muted: '#c7aeb6'
+  thread-on-leather: '#e2bb6a'
+  shape-wine: '#7a2f45'
+  shape-rose: '#a8435a'
+  shape-blush: '#e7b3ae'
+  # Coliseum night (dark theme)
+  night-surface-canvas: '#1b1117'
+  night-surface-card: '#251820'
+  night-surface-tint: '#33212b'
+  night-ink: '#f7ece3'
+  night-ink-body: '#e6d6d5'
+  night-ink-muted: '#ab949d'
+  night-rose: '#ef94a2'
+  night-on-rose: '#1b1117'
+  night-rose-blush: '#4a2632'
+  night-thread: '#c99a4c'
+  night-gold: '#e2bb6a'
+  night-teal: '#80c9c2'
+  night-hairline: '#3d2a33'
+  night-surface-leather: '#2d1d25'
+  night-surface-code: '#120b0f'
+  night-shape-wine: '#8a3550'
+  night-shape-rose: '#c05a72'
+  night-shape-blush: '#6a2c42'
 typography:
   display:
     fontFamily: "Fraunces, 'Iowan Old Style', Georgia, serif"
-    fontSize: '64px'
+    fontSize: 'clamp(30px, 5.4vw, 46px)'
     fontWeight: 500
-    lineHeight: '68px'
-    letterSpacing: '-0.045em'
+    lineHeight: 1.13
+    letterSpacing: '-0.035em'
     fontVariation: "'SOFT' 100"
   headline:
     fontFamily: "Fraunces, 'Iowan Old Style', Georgia, serif"
-    fontSize: '36px'
+    fontSize: 'clamp(24px, 3.6vw, 30px)'
     fontWeight: 500
-    lineHeight: '44px'
+    lineHeight: 1.27
     letterSpacing: '-0.025em'
+    fontVariation: "'SOFT' 100"
   title:
     fontFamily: "Fraunces, 'Iowan Old Style', Georgia, serif"
-    fontSize: '22px'
+    fontSize: '23px'
     fontWeight: 500
-    lineHeight: '30px'
+    lineHeight: 1.3
     letterSpacing: '-0.02em'
-  article-title:
-    fontFamily: "Fraunces, 'Iowan Old Style', Georgia, serif"
-    fontSize: '48px'
-    fontWeight: 500
-    lineHeight: '54px'
-    letterSpacing: '-0.035em'
-  headline-phone:
-    fontFamily: "Fraunces, 'Iowan Old Style', Georgia, serif"
-    fontSize: '28px'
-    fontWeight: 500
-    lineHeight: '36px'
-    letterSpacing: '-0.025em'
+    fontVariation: "'SOFT' 100"
   lede:
     fontFamily: "'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif"
-    fontSize: '20px'
-    fontWeight: 350
-    lineHeight: '32px'
-    letterSpacing: '0.01em'
+    fontSize: 'clamp(18px, 4.8vw, 20px)'
+    fontWeight: 400
+    lineHeight: 1.6
   body:
     fontFamily: "'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif"
-    fontSize: '18px'
-    fontWeight: 350
-    lineHeight: '30px'
-    letterSpacing: '0.012em'
-  body-phone:
-    fontFamily: "'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif"
-    fontSize: '17px'
-    fontWeight: 350
-    lineHeight: '28px'
-    letterSpacing: '0.012em'
-  aside:
+    fontSize: 'clamp(17px, 4.6vw, 18px)'
+    fontWeight: 400
+    lineHeight: 1.67
+  body-small:
     fontFamily: "'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif"
     fontSize: '16px'
-    fontWeight: 350
-    lineHeight: '26px'
-    letterSpacing: '0.012em'
-  body-sm:
+    fontWeight: 400
+    lineHeight: 1.625
+  ui:
     fontFamily: "'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif"
     fontSize: '15px'
-    fontWeight: 400
-    lineHeight: '24px'
-    letterSpacing: '0.02em'
+    fontWeight: 500
+    lineHeight: 1.6
   label:
-    fontFamily: "'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif"
-    fontSize: '12px'
-    fontWeight: 550
-    lineHeight: '18px'
-    letterSpacing: '0.08em'
+    fontFamily: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
+    fontSize: '12.5px'
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: '0.04em'
   code:
     fontFamily: "'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace"
-    fontSize: '14px'
+    fontSize: 'clamp(12.5px, 3.5vw, 14px)'
     fontWeight: 400
-    lineHeight: '24px'
+    lineHeight: 1.72
 rounded:
   sm: '4px'
-  md: '10px'
-  lg: '18px'
+  md: '12px'
+  lg: '20px'
   pill: '9999px'
 spacing:
   '1': '4px'
@@ -102,226 +109,270 @@ spacing:
   '4': '16px'
   '6': '24px'
   '8': '32px'
-  '12': '48px'
-  '16': '64px'
-  '24': '96px'
+  '14': '56px'
+  '18': '72px'
+  gutter: 'clamp(20px, 5vw, 32px)'
 components:
-  button-primary:
-    backgroundColor: '{colors.rose}'
-    textColor: '{colors.on-rose}'
+  leather-patch:
+    backgroundColor: '{colors.surface-leather}'
+    textColor: '{colors.on-leather}'
+    rounded: '{rounded.lg}'
+    padding: '12px'
+  button-on-leather:
+    backgroundColor: '{colors.on-leather}'
+    textColor: '{colors.ink}'
+    typography: '{typography.ui}'
     rounded: '{rounded.pill}'
-    padding: '10px 22px'
+    padding: '0 22px'
+    height: '46px'
+  button-on-leather-hover:
+    backgroundColor: '{colors.thread-on-leather}'
   button-outline:
     textColor: '{colors.rose}'
+    typography: '{typography.ui}'
     rounded: '{rounded.pill}'
-    padding: '10px 22px'
-  tag:
+    padding: '0 20px'
+    height: '44px'
+  button-outline-hover:
+    backgroundColor: '{colors.rose-blush}'
+  chip:
     backgroundColor: '{colors.surface-tint}'
-    textColor: '{colors.ink-soft}'
-    typography: '{typography.label}'
+    textColor: '{colors.ink-body}'
+    typography: '{typography.ui}'
     rounded: '{rounded.pill}'
-    padding: '5px 12px'
-  card:
-    backgroundColor: '{colors.surface-card}'
-    rounded: '{rounded.lg}'
-    padding: '32px'
-  nav-label:
-    backgroundColor: '{colors.surface-card}'
-    textColor: '{colors.ink-soft}'
-    rounded: '{rounded.pill}'
-    padding: '5px 6px'
-  nav-link-current:
+    padding: '0 16px'
+    height: '44px'
+  chip-hover:
     backgroundColor: '{colors.rose-blush}'
     textColor: '{colors.ink}'
-    rounded: '{rounded.pill}'
-    padding: '4px 12px'
-  icon-button:
+  chip-selected:
+    backgroundColor: '{colors.ink}'
+    textColor: '{colors.surface-canvas}'
+  code-block:
+    backgroundColor: '{colors.surface-tint}'
+    textColor: '{colors.ink}'
+    typography: '{typography.code}'
+    rounded: '{rounded.md}'
+    padding: '18px 20px 20px'
+  inline-code:
+    backgroundColor: '{colors.surface-tint}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.sm}'
+    padding: '2px 6px'
+  contents-disclosure:
+    backgroundColor: '{colors.surface-card}'
+    textColor: '{colors.ink}'
+    rounded: '{rounded.md}'
+    height: '48px'
+  top-button:
     backgroundColor: '{colors.surface-card}'
     textColor: '{colors.ink}'
     rounded: '{rounded.pill}'
-    size: '40px'
-  callout:
-    backgroundColor: '{colors.surface-tint}'
-    rounded: '{rounded.md}'
-    padding: '24px 24px 24px 64px'
-  code-block:
-    backgroundColor: '{colors.surface-card}'
-    typography: '{typography.code}'
-    rounded: '{rounded.md}'
+    size: '48px'
 ---
 
 # Design System: Sirene
-
-The source of truth is `sirene-design-system/` (tokens in `tokens.css`, components in `components/bundle.css`, rules in its README). This file summarises it for design tools; when they disagree, the code wins and this file gets refreshed.
 
 ## Overview
 
 **Creative North Star: "The Sewn Page"**
 
-The page is cloth. Sirene borrows from the coliseum of Sirene in _Clair Obscur: Expedition 33_, a Belle Époque world of silk, ribbons and gold thread, and turns it into a quiet editorial reading surface. Text and controls stay calm; the character comes from how the cloth is sewn together: running-stitch seams instead of rules, cards as patches stitched onto the page, a herringbone tweed at the page's top and bottom edges.
+The page is cloth, and everything on it is stitched on. Sirene began as a look borrowed from the coliseum of Sirene in _Clair Obscur: Expedition 33_, a Belle Époque world of silk, gold thread and woven cloth, and it has been pared back until only the parts that help a reader remain. The page is quiet ivory. A faint woven canvas shows at its top and bottom edges. A dashed gold line, the stitch, is the only rule. One dark leather patch with gold stitching marks the single most important thing on the home page. Soft rose and wine shapes rest in the top-right corner of the home page, and nowhere else.
 
-Density is low and the pace is slow: a 680px reading column, 96px between sections, a soft display serif over a warm grotesque. Ornament lives at the edges and never behind text at full strength. Anything that sits on the tweed is a solid sewn-on patch, so it stays readable.
+This is a blog for developers reading long essays about changing software that people already rely on. Most arrive from a shared link, on a phone, wanting one essay. So the system is restrained: decoration lives at the edges, the reading column is flat and calm, and code sits in the page as part of the text. The character comes from material and from the serif headings, never from effects.
 
-The palette is an homage, not a reproduction: no game screenshots, official art, stock photos or 3D renders.
+The owner rejected these during design, and they stay out: herringbone tweed bands, stitched borders on every card, undyed flax canvas ("an old bag"), metal, wood, spider webs, node graphs, squared-paper grids, and any dark block that competes with the leather patch.
 
 **Key Characteristics:**
 
-- Gold-thread stitches (dashed `thread`) separate and frame things; grey rules and heavy shadows don't.
-- One action colour, rose, used sparingly.
-- Ivory silk by day (Silk), plum night (Coliseum night); every token has both.
-- Ornament frames the content and fades away behind it.
-- Motion is small and textile: a thread pulled through a link stitch, a floret turning on the home button.
+- One material idea: cloth, thread, one piece of leather.
+- Ornament at the top and bottom of a page; nothing behind text that is read at length.
+- Serif for headings only; a warm grotesque for everything else; mono for small labels and code.
+- Two themes with the same structure: Silk (light, default) and Coliseum night (dark).
+- First person, plain voice. The word for a post is "essay".
 
 ## Colors
 
-Warm ivory and plum, one rose for action, gold for thread and a sea teal as the quiet second accent. Each token is one `light-dark()` pair; the theme flips by `color-scheme`, following the OS unless the reader pins one.
+Ivory, plum, rose and gold: a warm, low-saturation palette with one action colour and no pure black, white or grey.
 
 ### Primary
 
-- **Coliseum Rose** (`rose`): the only action colour. Primary button fill, link text, focus ring. Text on it is `on-rose`.
-- **Blush Ribbon** (`rose-blush`): the current page's chip in the nav, text selection. Decoration and state only, never text.
+- **Sirene Rose** (`rose`): the one action colour. Links in prose, outlined buttons, the active menu underline, the focus ring. On the dark theme it lightens to `night-rose`.
 
 ### Secondary
 
-- **Sirene Sea Teal** (`teal`): code keywords and callout marks.
+- **Gold Thread** (`thread`): every stitch, the floret mark, list bullets. It is a mark colour, not a text colour. On leather it brightens to `thread-on-leather`.
+- **Gold Leaf** (`gold`): gold as text, used only for the one italic accent word in a display headline and for function names in code.
 
 ### Tertiary
 
-- **Gold Leaf** (`gold`): gold _text_ (labels, small accents).
-- **Gold Thread** (`thread`): stitches, seams, dashed outlines, the tweed and link underlines. Meets 3:1 for marks; never body text.
-- **Coral Embroidery** (`coral`): the cross-stitch band only. Decoration.
+- **Sea Teal** (`teal`): code keywords only.
+- **Wine, Rose and Blush shapes** (`shape-wine`, `shape-rose`, `shape-blush`): the three soft circles in the home page corner and on the share image. Decoration only, never behind text.
+- **Coral** (`coral`): the centre dot of the floret.
 
 ### Neutral
 
-- **Silk Canvas** (`surface-canvas`): the page.
-- **Patch Ivory** (`surface-card`): cards, code blocks, header and footer patches, icon buttons.
-- **Linen Wash** (`surface-tint`): tags, callouts, inline code.
-- **Plum Ink** (`ink`): headlines and strong text.
-- **Soft Plum** (`ink-soft`): prose.
-- **Faded Plum** (`ink-muted`): dates, meta, captions.
-- **Hairline** (`hairline`): the rare structural border (code blocks).
+- **Unbleached Silk** (`surface-canvas`): the page.
+- **Card Ivory** (`surface-card`): the contents disclosure, the Top button, the two home header buttons.
+- **Silk Tint** (`surface-tint`): chips, code blocks, inline code.
+- **Plum Ink** (`ink`): headings and high-emphasis text.
+- **Body Plum** (`ink-body`): prose, menu links, and any small text that sits on the weave.
+- **Muted Plum** (`ink-muted`): dates, read time, labels. Only on flat ivory, never on the weave.
+- **Hairline** (`hairline`): plain 1px dividers between list rows, chip outlines, code block outline.
+- **Leather** (`surface-leather`): the patch. Text on it uses `on-leather`, `on-leather-soft` and `on-leather-muted`.
 
 ### Named Rules
 
-**The One Rose Rule.** Rose is the only action colour: the primary button, links, the focus ring. If something rose isn't clickable or focused, it's wrong.
+**The One Rose Rule.** Rose is the only colour that means "you can act on this". Nothing decorative is rose except the shapes in the corner.
 
-**The No Grey Rule.** Text is plum ink in three strengths, never black or grey. Every text token meets 4.5:1 on canvas, card and tint in both themes.
+**The One Leather Rule.** The leather patch is the only dark surface in the light theme, and it appears once per site visit: the latest essay on the home page. It is never used at the end of an article, and code blocks never go dark in the light theme.
+
+**The Same Hue at Night Rule.** In the dark theme the patch is the page's own plum, one small step lighter (`night-surface-leather`), with a faint gold outline. It must not shift toward red.
+
+**The Weave Contrast Rule.** Text placed on the woven texture uses `ink-body` or darker. `ink-muted` and `rose` text fall below 4.5:1 on the weave and are not allowed there.
 
 ## Typography
 
-**Display Font:** Fraunces at weight 500 with `SOFT 100` (fallback Iowan Old Style, Georgia)
-**Body Font:** Bricolage Grotesque (fallback Avenir Next, system-ui)
-**Label/Mono Font:** JetBrains Mono for code only
+**Display Font:** Fraunces at weight 500 with `SOFT` 100 (with Iowan Old Style, Georgia)
+**Body Font:** Bricolage Grotesque at weight 400 (with Avenir Next, system-ui)
+**Label/Mono Font:** JetBrains Mono (with ui-monospace, SF Mono, Menlo)
 
-**Character:** A soft, rounded serif for headlines over a warm, slightly quirky grotesque. The serif carries the Belle Époque warmth; the grotesque keeps the engineering prose plain and easy.
+**Character:** A soft, rounded serif over a warm grotesque. The serif carries the voice in headings; the grotesque stays out of the way for long reading.
 
 ### Hierarchy
 
-- **Display** (500, 64px, 68px): page titles and the home hero. Tight negative tracking.
-- **Article title** (500, 48px): an article's H1, one step below Display so long titles fit; 36px on phones.
-- **Headline** (500, 36px, 44px): section headings like "More essays" and article H2s; 28px on phones.
-- **Title** (500, 22px, 30px): card titles and article H3s.
-- **Lede** (350, 20px, 32px): standfirsts under a title.
-- **Body** (350, 18px, 30px): article prose, held to a 680px column; 17px on phones.
-- **Aside** (350, 16px, 26px): callouts, the contents list and the series box, one step quieter than prose.
-- **Body small** (400, 15px, 24px): excerpts and UI text, including nav links.
-- **Label** (550, 12px, 0.08em, uppercase): meta lines such as dates, reading time, "Part 3 of 6", tags.
+- **Display** (500, 30 to 46px fluid, 1.13): article titles and the Essays index heading. One per page. The home page has no display heading; it opens with a paragraph.
+- **Headline** (500, 24 to 30px fluid, 1.27): section headings inside an essay, "More essays", "Related essays". The patch title is the same face at 26 to 38px.
+- **Title** (500, 23px, 1.3): essay titles in lists. Related-essay titles step down to 21px.
+- **Lede** (400, 18 to 20px fluid, 1.6): the home intro, the standfirst under an article title.
+- **Body** (400, 17 to 18px fluid, 1.67): essay prose. Maximum measure 680px, roughly 70 characters.
+- **Body small** (400, 16px): summaries under titles.
+- **UI** (500, 15px): menu, buttons, chips, footer links.
+- **Label** (400, 12.5px, 0.04em, uppercase): dates, read time, "On this page", "Share this essay".
+- **Code** (400, 12.5 to 14px fluid, 1.72): code blocks. Inline code is 0.86em.
 
 ### Named Rules
 
-**The Serif Ceiling Rule.** The serif is for headlines only; everything else is the grotesque, and code is mono. Negative tracking on the serif, positive tracking on small sans.
+**The Serif Is for Headings Rule.** Fraunces never sets body text, labels or buttons.
 
-**The Night Weight Rule.** Body text is weight 350 by day and 380 in the dark theme, so light strokes on plum don't thin out.
+**The No Kicker Rule.** No small label sits above a heading. Meta information goes below the summary or beside the title.
 
-**The No Gilded Italic Rule.** Headings never italicise a word and turn it gold for emphasis. (The design system README once suggested it; the blog owner rejected it.)
+**The Even Lines Rule.** Headings use `text-wrap: balance`. Dates never break across lines, and a wrapped meta line starts with its separator dot, never ends with one.
 
 ## Layout
 
-A 1080px content width with 24px side gutters, and a 680px reading column for prose and article heads. Sections are 96px apart (64px on phones); cards pad 32px. On wide screens (1200px and up) an article's contents list sits in a left rail; below that it collapses into a "Contents" disclosure above the text. The post grid is 2 columns down to 760px, then 1.
+A single centred container, 1080px at most, with a fluid gutter of 20 to 32px. Pages are one column with two exceptions: essay list rows and the article body.
 
-The header is not sticky: the floret home button, a pill label holding the section links, and the theme button, sitting on the tweed above a running-stitch seam. The footer mirrors it below a seam. On phones the link label tightens (below 640px and again below 375px) so all three links fit down to 320px without a menu.
-
-The tweed (`.sr-page`) wraps header, main and footer. It shows at full strength at the top and bottom and fades to plain canvas over `min(380px, 20%)` of the page height, so on short pages it never meets behind the text.
-
-## Elevation & Depth
-
-Depth is textile, not material. Things are separated by seams and tone; the only shadow is the soft lift of a patch sitting on the cloth.
-
-### Shadow Vocabulary
-
-- **Patch** (`shadow-patch`: a 1px hairline plus a soft 10px/24px drop, both tinted plum): cards, the header and footer pieces, icon buttons. Nothing else.
+- **Essay list row:** date (124px), then title and summary (summary capped at 640px), then read time right-aligned (110px). At 760px and below the read time joins the date on one line above the title.
+- **Article:** a 220px left rail and a reading column with a 64px gap. Prose is capped at 680px. Code blocks may run to 796px so long lines fit. The rail holds "All essays" beside the title and the contents list beside the body; the contents list stays in view while scrolling.
+- **At 900px and below:** the rail disappears. The contents list becomes a closed "On this page · 9 sections" disclosure above the body. The home corner shapes are hidden.
+- **At 520px and below:** the RSS link leaves the header (it stays in the footer). The topic filter becomes one row that scrolls sideways.
+- **Rhythm:** 24px between paragraphs, 56px above a section heading, 72 to 80px between page sections.
+- **Header:** not sticky. Floret, three menu links, RSS, theme toggle. No name.
+- **Top button:** fixed in the bottom-right corner on article pages, shown after the reader scrolls down a screen.
 
 ### Named Rules
 
-**The One Shadow Rule.** Only `shadow-patch` exists. If something needs separation and isn't a patch, use a seam or a tint.
+**The Weave at the Edges Rule.** The woven texture covers the top of every page, behind the header and the page's opening, and fades out; it returns behind the footer. The middle of the page, where lists and essays are read, is flat `surface-canvas`.
+
+**The Corner Rule.** The soft shapes belong to the top-right corner of the home page and enter from the corner itself, not from the right edge alone. Other pages have no shapes.
+
+## Elevation & Depth
+
+Flat. Depth comes from tone and from the stitch, not from shadows. Only two things lift off the page.
+
+### Shadow Vocabulary
+
+- **Patch** (`box-shadow: inset 0 1px 0 rgba(255,226,190,0.14), 0 0 0 1px rgba(20,8,4,0.35), 0 22px 44px -22px rgba(40,14,22,0.7)`): the leather patch.
+- **Float** (`box-shadow: 0 1px 0 rgba(44,24,34,0.04), 0 10px 24px -14px rgba(84,36,52,0.22)`): the Top button.
+
+### Named Rules
+
+**The Two Shadows Rule.** Nothing else casts a shadow. Lists, code blocks, chips and boxes separate by a hairline, a tint or a stitch.
 
 ## Shapes
 
-Soft and sewn. Pills for anything you tap that isn't a card (buttons, tags, nav links, icon buttons, the nav label); large rounded corners for cards (18px); medium for code and callouts (10px); small for inline code (4px). The recurring silhouette is a shape with a dashed `thread` stitch drawn just inside its edge: 8px inside on cards, 4–6px inside on pills and circles. Stitches are outlines with a negative offset, so focus replaces them with the 2px solid focus ring.
+Soft and round, with the stitch as the signature line.
+
+- **Pills** (9999px) for every button and chip.
+- **Blocks** (12px) for code blocks, the contents disclosure and the RSS box (14px).
+- **The patch** (20px outside, 11px on its inner stitched border, set 12px in from the edge).
+- **The stitch:** a 2px dashed line, 7px dash and 5px gap, in `thread`. It is drawn so both ends finish on a dash. It appears under the article header, above the footer, around the RSS box (1.5px), inside the patch, and either side of the floret at the end of an essay.
+- **The floret:** a four-petal line mark with a coral centre. It is the home link (30px, bare, no disc behind it), the end-of-essay ornament and the footer mark (24px). It is the same drawing everywhere.
+- **Circles:** the corner shapes are plain overlapping circles with one dashed arc.
+- **List bullets:** a 6px gold diamond.
 
 ## Components
 
 ### Buttons
 
-Calm pills; the stitch makes them feel sewn rather than printed.
+Tactile and few. A page has at most one filled button.
 
-- **Shape:** pill (9999px), 10px × 22px padding, 15px medium sans with slight tracking.
-- **Primary:** rose fill, `on-rose` text, with a dashed `on-rose` stitch 5px inside the edge.
-- **Outline:** rose text and 1.5px rose border on transparent.
-- **Ghost:** ink text, no fill, tight padding.
-- **Hover / Focus:** colour fades over 150ms; focus is the 2px `focus-ring` outline, 2px offset.
+- **Shape:** pill (9999px), 44 to 46px tall.
+- **On leather:** ivory fill (`on-leather`) with plum text and a small arrow. Hover turns the fill to `thread-on-leather`.
+- **Outline:** 1px rose border, rose text, transparent fill; hover fills with `rose-blush`. Used for "Copy link", "RSS feed" and "All 23 topics".
+- **Icon:** the theme toggle and the code Copy button are bare icons with no fill. Hover turns them rose.
+- **Focus:** a 2px rose outline with a 2px offset on every interactive element.
 
-### Chips (tags)
+### Chips
 
-- **Style:** `surface-tint` pill, `ink-soft` uppercase label text, dashed `thread` stitch 4px inside.
-- **State:** tags link to tag pages; the current section in the nav uses a `rose-blush` chip with `ink` text.
+- **Style:** `surface-tint` fill, `ink-body` text, a 1px `hairline` inset outline, pill, 44px tall.
+- **State:** hover uses `rose-blush`. The selected filter chip inverts to `ink` on `surface-canvas`.
+- **Use:** topic filter on the Essays index (All, the five most-used topics, then "All 23 topics"), and the tags at the end of an essay. Not on the home page.
 
 ### Cards / Containers
 
-- **Corner Style:** 18px.
-- **Background:** `surface-card` on canvas.
-- **Shadow Strategy:** `shadow-patch` (see Elevation).
-- **Border:** none; a dashed `thread` stitch 8px inside the edge.
-- **Internal Padding:** 32px.
-- **Behaviour:** the title link stretches over the whole card; on hover the card lifts 2px over 200ms and the title turns rose.
+- **Leather patch:** see Signature Component.
+- **RSS box:** no fill, 1.5px stitched outline, 14px radius, plum text, one outline button. It is deliberately quiet.
+- **Contents disclosure (phones):** `surface-card`, 1px hairline, 12px radius, 48px row, closed by default.
+
+### Code
+
+- **Block:** `surface-tint` with a 1px hairline in the light theme; `night-surface-code` with a hairline at night. A header bar carries the language label and a Copy button.
+- **Highlighting:** keywords teal, strings rose, function names gold, comments muted italic.
+- **Overflow:** blocks scroll sideways, show a soft edge when there is more to see, and are reachable by keyboard.
+- **Inline:** tint chip, 4px radius.
 
 ### Navigation
 
-- **Style:** floret home button (48px circle patch), a `surface-card` pill label holding the links, a 40px circle theme button. All three wear the dashed stitch and `shadow-patch`.
-- **Links:** 15px sans, `ink-soft`, rose on hover (150ms), current page as a `rose-blush` chip with `ink` text.
-- **Mobile:** the label tightens; no menu button while there are three links.
-- **Footer:** the same parts: floret home, a label of RSS/GitHub/LinkedIn/dev.to, a `© year` patch, and a back-to-top icon button.
+- **Header:** UI type at 15px. The current section has a 2px rose underline. Links turn rose on hover.
+- **Header buttons:** bare "RSS" text and a bare icon. On the home page only, both sit on `surface-card` discs, because the corner shapes are behind them.
+- **Article rail:** 15px links in `ink-muted`; the current section is `ink` at weight 550 with a short rose dash.
+- **Footer:** stitch, floret, copyright, four links. "Back to top" appears in the footer on pages without the Top button.
 
-### Links (signature)
+### Share row
 
-- Rose text over a dashed `thread` stitch (5px dash, 3px gap, 1.5px high). On hover a solid thread is pulled through it left to right over 300ms (`cubic-bezier(0.16, 1, 0.3, 1)`); with reduced motion it turns solid at once. In high-contrast mode and print it falls back to a real underline.
+A "Share this essay" label, then the Copy link outline button, then the networks as underlined text links kept together on one line.
 
-### Seams and dividers (signature)
+### Leather Patch (signature component)
 
-- **Running stitch** (`.sr-seam`): a 2px dashed gold line (7px dash, 5px gap) for section breaks and under article heads.
-- **Floret divider** (`.sr-divider`): two stitches meeting at the floret, for the end of an article and below the home hero.
+The latest essay on the home page. Dark plum leather with a faint grain, a 2px gold stitched border set 12px in, the essay title in Fraunces, a one-paragraph summary, then one ivory button with the date and read time beside it. Everything is left-aligned. On the share image the same patch is centred over the corner shapes and carries the site's one-line description and the author's name.
 
-### Code blocks and callouts
+### Share image
 
-- **Code:** `surface-card` with a 1px hairline border, 10px corners, a title bar separated by a dashed thread seam, and a copy button.
-- **Callout:** `surface-tint` wash, 10px corners, a teal mark in the left gutter.
+One universal image for every page, 1200×630: ivory weave, the soft shapes in two opposite corners with stitched arcs, and the leather patch in the centre with the floret, "Changing software that people _already_ rely on" and "Serhii Soldatov". No tags, read time, code or domain.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** separate things with a `thread` seam or a tone change, and keep `shadow-patch` for patches.
-- **Do** put anything that sits on the tweed on a solid `surface-card` patch.
-- **Do** keep rose for actions and focus only.
-- **Do** give every interactive element the 2px `focus-ring` outline with a 2px offset, replacing its stitch on focus.
-- **Do** draw icons as thin lines (1.4–1.6px stroke, round caps) in `currentColor`; the floret is the one ornamental glyph and the site's mark.
-- **Do** keep reduced-motion variants for every animation.
+- **Do** keep reading areas flat: essay text and essay lists sit on plain `surface-canvas`.
+- **Do** use the leather patch once, for the latest essay on the home page.
+- **Do** make code blocks light in the light theme and dark in the dark theme.
+- **Do** show the floret bare, with nothing behind it, everywhere it appears.
+- **Do** put read time on the right of a list row on wide screens, and beside the date on narrow ones.
+- **Do** keep every tap target at least 44px tall, except links inside running text.
+- **Do** call a post an "essay" in every label, link and heading.
+- **Do** keep the header free of the author's name and not sticky.
 
 ### Don't:
 
-- **Don't** put ornament at full strength behind text, or use more than two ornament kinds in one viewport.
-- **Don't** use grey rules, black text or grey text.
-- **Don't** italicise and gild a word in a heading.
-- **Don't** use `thread` for body text, or `coral` and `rose-blush` for text.
-- **Don't** use game screenshots, official art, stock photos, 3D renders or emoji.
-- **Don't** add another shadow, another action colour or a heavy border.
+- **Don't** put a solid disc behind header buttons on pages that have no shapes behind them; it reads as a spot rubbed out of the cloth.
+- **Don't** use coloured labels that look like a selected state. A topic shown beside an essay is muted, or not shown.
+- **Don't** put topic chips on the home page.
+- **Don't** use the leather patch for the RSS box or anything at the end of an article.
+- **Don't** bring back herringbone bands, stitched borders on every card, flax canvas, metal, wood, spider webs, node graphs or squared-paper grids.
+- **Don't** place the corner shapes so they enter from the right edge only, or use them on any page but home.
+- **Don't** set muted or rose text on the woven texture.
+- **Don't** put a small label above a heading.
+- **Don't** let the dark-theme patch drift toward red; it stays the page's own plum.

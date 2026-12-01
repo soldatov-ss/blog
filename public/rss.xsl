@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Renders /rss.xml as a readable page when opened in a browser. Colours are copies of sirene-design-system/tokens.css,
+<!-- Renders /rss.xml as a readable page when opened in a browser. Colours are copies of src/styles/tokens.css,
      because this file is standalone. Feed readers ignore it. -->
 <xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 	<xsl:output method="html" encoding="utf-8" />
@@ -11,8 +11,8 @@
 				<title>RSS feed · <xsl:value-of select="title" /></title>
 				<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 				<style>
-					:root { color-scheme: light dark; --canvas: #faf4ec; --card: #fffaf3; --ink: #2c1822; --soft: #5a4250; --muted: #745d6a; --rose: #a8435a; --thread: #a37632; --tint: #f3e6dc; }
-					@media (prefers-color-scheme: dark) { :root { --canvas: #1b1117; --card: #251820; --ink: #f7ece3; --soft: #dcc7c9; --muted: #ab949d; --rose: #ef94a2; --thread: #c99a4c; --tint: #33212b; } }
+					:root { color-scheme: light dark; --canvas: #faf4ec; --card: #fffaf3; --ink: #2c1822; --soft: #432c39; --muted: #745d6a; --rose: #a8435a; --thread: #a37632; --tint: #f3e6dc; }
+					@media (prefers-color-scheme: dark) { :root { --canvas: #1b1117; --card: #251820; --ink: #f7ece3; --soft: #e6d6d5; --muted: #ab949d; --rose: #ef94a2; --thread: #c99a4c; --tint: #33212b; } }
 					body { margin: 0; background: var(--canvas); color: var(--soft); font: 350 18px/30px Georgia, serif; }
 					main { max-width: 680px; margin: 0 auto; padding: 64px 16px; }
 					h1, h2 { font-family: "Iowan Old Style", Georgia, serif; font-weight: 500; color: var(--ink); margin: 0; }

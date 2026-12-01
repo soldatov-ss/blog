@@ -15,15 +15,16 @@ export default defineConfig({
 		shikiConfig: { theme: 'css-variables', transformers: [codeFrame] },
 		processor: satteri({ hastPlugins: [headingAnchors] }),
 	},
-	// Self-hosted at build, mapped onto Sirene's --font-* tokens in src/styles/site.css.
-	// Only what the CSS uses: Fraunces is always set with SOFT 100, sans weights 350-600.
+	// Self-hosted at build, mapped onto Sirene's --font-* tokens in src/styles/tokens.css.
+	// Only what the CSS uses: Fraunces 500 upright with SOFT 100 (headings only), sans 400-600, mono 400 (italic for
+	// code comments).
 	fonts: [
 		{
 			provider: fontProviders.google(),
 			name: 'Fraunces',
 			cssVariable: '--font-fraunces',
-			weights: ['400 500'],
-			styles: ['normal', 'italic'],
+			weights: ['500'],
+			styles: ['normal'],
 			fallbacks: ['Iowan Old Style', 'Georgia', 'serif'],
 			options: { experimental: { variableAxis: { opsz: [['9', '144']], SOFT: ['100'] } } },
 		},
@@ -31,7 +32,7 @@ export default defineConfig({
 			provider: fontProviders.google(),
 			name: 'Bricolage Grotesque',
 			cssVariable: '--font-bricolage',
-			weights: ['350 600'],
+			weights: ['400 600'],
 			styles: ['normal'],
 			fallbacks: ['Avenir Next', 'system-ui', 'sans-serif'],
 			options: { experimental: { variableAxis: { opsz: [['12', '96']] } } },
@@ -40,8 +41,8 @@ export default defineConfig({
 			provider: fontProviders.google(),
 			name: 'JetBrains Mono',
 			cssVariable: '--font-jetbrains',
-			weights: ['400', '600'],
-			styles: ['normal'],
+			weights: ['400'],
+			styles: ['normal', 'italic'],
 			fallbacks: ['ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
 		},
 	],

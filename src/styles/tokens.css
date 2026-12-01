@@ -1,0 +1,71 @@
+/* Sirene tokens (DESIGN.md): the one place colours live. Each colour is light-dark(Silk, Coliseum night).
+   color-scheme picks the side: the OS by default, or a theme pinned with data-theme on <html> (src/consts.ts).
+   Copies that can't read CSS variables: public/favicon.svg, public/rss.xsl, BaseHead.astro theme-color. */
+:root {
+	color-scheme: light dark;
+}
+[data-theme='silk'] {
+	color-scheme: light;
+}
+[data-theme='coliseum'] {
+	color-scheme: dark;
+}
+:root {
+	--surface-canvas: light-dark(#faf4ec, #1b1117);
+	--surface-card: light-dark(#fffaf3, #251820);
+	--surface-tint: light-dark(#f3e6dc, #33212b);
+	--surface-code: light-dark(#f3e6dc, #120b0f);
+	--ink: light-dark(#2c1822, #f7ece3);
+	--ink-body: light-dark(#432c39, #e6d6d5);
+	--ink-muted: light-dark(#745d6a, #ab949d);
+	--rose: light-dark(#a8435a, #ef94a2);
+	--on-rose: light-dark(#fffaf3, #1b1117);
+	--rose-blush: light-dark(#f3d3cf, #4a2632);
+	--thread: light-dark(#a37632, #c99a4c);
+	--gold: light-dark(#86601c, #e2bb6a);
+	--teal: light-dark(#24686a, #80c9c2);
+	--coral: #e58a73;
+	--hairline: light-dark(#e8d8c6, #3d2a33);
+
+	/* The leather patch. At night it is the page's own plum, one step lighter, never redder. */
+	--surface-leather: light-dark(#2a151e, #2d1d25);
+	--on-leather: #f7ece3;
+	--on-leather-soft: #e6d6d5;
+	--on-leather-muted: #c7aeb6;
+	--thread-on-leather: #e2bb6a;
+
+	/* The home corner shapes. Decoration only, never behind text. */
+	--shape-wine: light-dark(#7a2f45, #8a3550);
+	--shape-rose: light-dark(#a8435a, #c05a72);
+	--shape-blush: light-dark(#e7b3ae, #6a2c42);
+
+	--shadow-patch:
+		inset 0 1px 0 rgba(255, 226, 190, 0.14), 0 0 0 1px rgba(20, 8, 4, 0.35), 0 22px 44px -22px rgba(40, 14, 22, 0.7);
+	--shadow-float:
+		0 1px 0 light-dark(rgba(44, 24, 34, 0.04), rgba(0, 0, 0, 0.3)),
+		0 10px 24px -14px light-dark(rgba(84, 36, 52, 0.22), rgba(0, 0, 0, 0.6));
+
+	/* The stitch: a 2px dashed gold line, 7px dash and 5px gap. `space` repeats only whole dashes, so both ends
+	   finish on a dash. Each 12px tile is 2.5px gap, 7px dash, 2.5px gap. */
+	--stitch: linear-gradient(90deg, transparent 2.5px, var(--thread) 2.5px 9.5px, transparent 9.5px) 0 50% / 12px 2px
+		space no-repeat;
+
+	--space-1: 4px;
+	--space-2: 8px;
+	--space-3: 12px;
+	--space-4: 16px;
+	--space-6: 24px;
+	--space-8: 32px;
+	--space-14: 56px;
+	--space-18: 72px;
+	--gutter: clamp(20px, 5vw, 32px);
+
+	--radius-sm: 4px;
+	--radius-md: 12px;
+	--radius-lg: 20px;
+	--radius-pill: 9999px;
+
+	--font-display: var(--font-fraunces, 'Iowan Old Style', Georgia, serif);
+	--font-sans: var(--font-bricolage, 'Avenir Next', system-ui, sans-serif);
+	--font-mono: var(--font-jetbrains, ui-monospace, 'SF Mono', Menlo, monospace);
+}

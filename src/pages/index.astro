@@ -1,45 +1,78 @@
 ---
-import Divider from '../components/Divider.astro';
-import PostCard from '../components/PostCard.astro';
-import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '../consts';
+import EssayList from '../components/EssayList.astro';
+import FormattedDate from '../components/FormattedDate.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import Layout from '../layouts/Layout.astro';
-import { getPosts } from '../posts';
+import { getPosts, postUrl, readingMinutes } from '../posts';
 
 const [latest, ...rest] = await getPosts();
-const more = rest.slice(0, 4);
+const more = rest.slice(0, 5);
 ---
 
-<Layout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-	<section class="hero">
-		<h1 class="sr-display">{SITE_TAGLINE}</h1>
-		<p class="sr-lede">
-			I’m Serhii Soldatov, a software engineer. I write long-form notes on architecture, access control and refactoring
-			live systems: what we changed, and how we proved nothing broke.
-		</p>
-	</section>
-	<div class="hero-foot">
-		<Divider />
-	</div>
+<Layout title={SITE_TITLE} description={SITE_DESCRIPTION} home>
+	<!-- The home page opens with a paragraph, not a display heading; the h1 is for search engines and screen readers. -->
+	<h1 class="sr-only">{SITE_TITLE}</h1>
+	<p class="lede home-intro">
+		I’m Serhii Soldatov, a software engineer. I write long-form notes on architecture, access control and refactoring
+		live systems: what we changed, and how we proved nothing broke.
+	</p>
 
 	{latest && (
-		<section class="section" aria-label="Latest essay">
-			<PostCard post={latest} featured />
-		</section>
+		<article class="patch" aria-labelledby="latest-title">
+			<div class="patch__in">
+				<h2 class="patch__title" id="latest-title">
+					<a href={postUrl(latest)}>{latest.data.title}</a>
+				</h2>
+				<p class="patch__summary">{latest.data.description}</p>
+				<div class="patch__row">
+					<a class="btn-leather" href={postUrl(latest)} aria-describedby="latest-title">
+						Read the essay
+						<svg
+							viewBox="0 0 14 14"
+							aria-hidden="true"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="1.6"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M2 7h10M8 3l4 4-4 4" />
+						</svg>
+					</a>
+					<p class="label meta">
+						<span>Latest essay</span>
+						<span>
+							<FormattedDate date={latest.data.pubDate} />
+						</span>
+						<span>{readingMinutes(latest)} min read</span>
+					</p>
+				</div>
+			</div>
+		</article>
 	)}
 
 	{more.length > 0 && (
-		<section class="section">
+		<section class="section" aria-labelledby="more-title">
 			<div class="section-head">
-				<h2 class="sr-heading">More essays</h2>
-				<a class="sr-link" href="/blog/">
-					All articles
+				<h2 class="headline" id="more-title">
+					More essays
+				</h2>
+				<a class="text-link" href="/blog/">
+					All essays
+					<svg
+						viewBox="0 0 14 14"
+						aria-hidden="true"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+					>
+						<path d="M2 7h10M8 3l4 4-4 4" />
+					</svg>
 				</a>
 			</div>
-			<div class="post-grid">
-				{more.map((post) => (
-					<PostCard post={post} />
-				))}
-			</div>
+			<EssayList posts={more} level={3} />
 		</section>
 	)}
 </Layout>

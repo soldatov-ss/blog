@@ -1,0 +1,31 @@
+---
+// Essay rows: date, then title and summary, then read time on the right. Used on home, /blog/ and tag pages.
+import { type Post, postUrl, readingMinutes } from '../posts';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	posts: Post[];
+	/** 3 under a section heading (home), 2 under the page's h1. */
+	level?: 2 | 3;
+}
+
+const { posts, level = 2 } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<ol class="essays">
+	{posts.map((post) => (
+		<li class="essay-row">
+			<span class="label essay-row__date">
+				<FormattedDate date={post.data.pubDate} />
+			</span>
+			<div class="essay-row__main">
+				<Heading class="title essay-row__title">
+					<a href={postUrl(post)}>{post.data.title}</a>
+				</Heading>
+				<p class="essay-row__summary">{post.data.description}</p>
+			</div>
+			<p class="label essay-row__time">{readingMinutes(post)} min read</p>
+		</li>
+	))}
+</ol>

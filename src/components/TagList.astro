@@ -1,18 +1,20 @@
 ---
-// Sirene Tag: sirene-design-system/components/Tag
+// Topic chips. `current` marks the selected one (the topic filter on /blog/ and tag pages).
 import { tagLabel, tagUrl } from '../posts';
 
 interface Props {
 	tags: string[];
+	current?: string;
+	label?: string;
 }
 
-const { tags } = Astro.props;
+const { tags, current, label = 'Topics' } = Astro.props;
 ---
 
-<ul class="tag-list" aria-label="Tags">
+<ul class="chips" aria-label={label}>
 	{tags.map((tag) => (
 		<li>
-			<a class="sr-tag" href={tagUrl(tag)}>
+			<a class="chip" href={tagUrl(tag)} aria-current={tag === current ? 'page' : undefined}>
 				{tagLabel(tag)}
 			</a>
 		</li>

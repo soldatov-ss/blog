@@ -1,38 +1,32 @@
 ---
-// Sirene Footer: sirene-design-system/components/Footer (sewn labels on the tweed, mirrors the header)
+// Sirene footer: stitch, floret, copyright, four links. "Back to top" only on pages without the Top button.
 import { SITE_TITLE, SOCIAL_LINKS } from '../consts';
+import Floret from './Floret.astro';
+
+interface Props {
+	backToTop?: boolean;
+}
+
+const { backToTop = true } = Astro.props;
 ---
 
-<footer class="sr-footer">
-	<a class="sr-header__home" href="/" aria-label="Home">
-		<svg viewBox="0 0 22 22" aria-hidden="true">
-			<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
-				<path d="M11 2c2.4 2.6 2.4 5.4 0 8-2.4-2.6-2.4-5.4 0-8zM11 20c-2.4-2.6-2.4-5.4 0-8 2.4 2.6 2.4 5.4 0 8zM2 11c2.6-2.4 5.4-2.4 8 0-2.6 2.4-5.4 2.4-8 0zM20 11c-2.6 2.4-5.4 2.4-8 0 2.6-2.4 5.4-2.4 8 0z"></path>
-			</g>
-			<circle cx="11" cy="11" r="1.6" fill="var(--coral)"></circle>
-		</svg>
-	</a>
-	<nav class="sr-header__links" aria-label="Elsewhere">
-		<a href="/rss.xml">RSS</a>
-		{SOCIAL_LINKS.map(({ label, href }) => (
-			<a href={href} rel="me">
-				{label}
-			</a>
-		))}
-	</nav>
-	<span class="sr-footer__label">
-		&copy; {new Date().getFullYear()} {SITE_TITLE}
-	</span>
-	<a class="sr-icon-btn" href="#top" aria-label="Back to top">
-		<svg viewBox="0 0 18 18" aria-hidden="true">
-			<path
-				d="M9 14V4M4.5 8.5 9 4l4.5 4.5"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-			></path>
-		</svg>
-	</a>
+<footer class="site-footer">
+	<div class="stitch"></div>
+	<div class="site-footer__row">
+		<a class="site-footer__home" href="/" aria-label="Home">
+			<Floret size={24} />
+		</a>
+		<p class="site-footer__copy">
+			&copy; {new Date().getFullYear()} {SITE_TITLE}
+		</p>
+		<nav class="site-footer__links" aria-label="Elsewhere">
+			<a href="/rss.xml">RSS</a>
+			{SOCIAL_LINKS.map(({ label, href }) => (
+				<a href={href} rel="me">
+					{label}
+				</a>
+			))}
+			{backToTop && <a href="#top">Back to top</a>}
+		</nav>
+	</div>
 </footer>

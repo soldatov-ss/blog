@@ -1,5 +1,5 @@
 // Shiki transformer: renders fenced code as Sirene's CodeBlock
-// (sirene-design-system/components/CodeBlock): filename · language bar, Copy button,
+// (DESIGN.md, Code): filename · language bar, Copy button,
 // highlighted lines. Meta syntax: ```ts title="can.ts" {2-3,5}
 // Plain-text blocks (diagrams) get no Copy button; add alt="…" to give one a text alternative.
 // The Copy button's behaviour is ./copy.ts, mounted by Layout.astro.
@@ -41,9 +41,9 @@ export const codeFrame = {
 		const plain = lang === 'plaintext' || lang === 'text';
 		const label = [title, plain ? '' : lang].filter(Boolean).join(' · ');
 		const bar = [];
-		if (label) bar.push(el('span', { className: ['sr-meta'] }, [text(label)]));
+		if (label) bar.push(el('span', { className: ['label'] }, [text(label)]));
 		if (!plain) {
-			bar.push(el('button', { className: ['sr-code__copy', 'sr-meta'], type: 'button' }, [text('Copy')]));
+			bar.push(el('button', { className: ['sr-code__copy', 'label'], type: 'button' }, [text('Copy')]));
 		}
 		root.children = [
 			el('figure', { className: ['sr-code'] }, [

@@ -1,40 +1,39 @@
 ---
-import ArchiveList from '../../components/ArchiveList.astro';
+import EssayList from '../../components/EssayList.astro';
+import TopicFilter from '../../components/TopicFilter.astro';
 import { SITE_TITLE } from '../../consts';
 import Layout from '../../layouts/Layout.astro';
 import { essayCount, getPosts, MIN_INDEXED_TAG_POSTS, type Post, postsTagged, tagLabel, tagsOf } from '../../posts';
 
 export async function getStaticPaths() {
-	const posts = await getPosts();
-	return tagsOf(posts).map((tag) => ({
+	const all = await getPosts();
+	return tagsOf(all).map((tag) => ({
 		params: { tag },
-		props: { posts: postsTagged(posts, tag) },
+		props: { all, posts: postsTagged(all, tag) },
 	}));
 }
 
 interface Props {
+	all: Post[];
 	posts: Post[];
 }
 
 const { tag } = Astro.params;
-const { posts } = Astro.props;
+const { all, posts } = Astro.props;
 const label = tagLabel(tag);
 ---
 
 <Layout
 	title={`${label} · ${SITE_TITLE}`}
-	description={`Articles tagged ${label}.`}
+	description={`Essays tagged ${label}.`}
 	noindex={posts.length < MIN_INDEXED_TAG_POSTS}
 >
 	<header class="page-head">
-		<h1 class="sr-display">{label}</h1>
-		<p class="sr-meta">
+		<h1 class="display">{label}</h1>
+		<p class="page-head__meta">
 			{essayCount(posts.length)} tagged {label}
-			{' · '}
-			<a class="sr-link" href="/blog/">
-				All articles
-			</a>
 		</p>
 	</header>
-	<ArchiveList posts={posts} />
+	<TopicFilter posts={all} current={tag} />
+	<EssayList posts={posts} />
 </Layout>
