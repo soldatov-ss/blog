@@ -4,9 +4,9 @@ import { NAV_LINKS } from '../consts';
 import Floret from './Floret.astro';
 
 const pathname = Astro.url.pathname.replace(import.meta.env.BASE_URL, '/');
-// Tag pages belong to the Essays section.
+// Hrefs end in a slash, so a prefix match covers the section and its pages. Tag pages belong to the Essays section.
 const isActive = (href: string) =>
-	pathname === href || pathname.startsWith(`${href}/`) || (href === '/blog' && pathname.startsWith('/tags/'));
+	pathname.replace(/\/?$/, '/').startsWith(href) || (href === '/blog/' && pathname.startsWith('/tags/'));
 ---
 
 <header class="site-header">

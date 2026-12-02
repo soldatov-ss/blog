@@ -1,3 +1,6 @@
 # The sitemap moved when it stopped using @astrojs/sitemap; crawlers may still hold the old URLs.
 /sitemap-index.xml /sitemap.xml 301
 /sitemap-0.xml /sitemap.xml 301
+
+# Browsers and crawlers ask for /favicon.ico whatever <head> says; send them to the PNG.
+/favicon.ico /favicon-48.png 301

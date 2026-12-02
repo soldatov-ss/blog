@@ -8,9 +8,9 @@ export const SITE_TAGLINE = 'Changing software that people already rely on';
 
 // Main sections, shown in the Nav.
 export const NAV_LINKS = [
-	{ href: '/blog', label: 'Essays' },
-	{ href: '/projects', label: 'Projects' },
-	{ href: '/about', label: 'About' },
+	{ href: '/blog/', label: 'Essays' },
+	{ href: '/projects/', label: 'Projects' },
+	{ href: '/about/', label: 'About' },
 ];
 
 // Profiles elsewhere: footer links, About page and JSON-LD sameAs.
