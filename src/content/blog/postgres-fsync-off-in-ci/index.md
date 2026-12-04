@@ -1,6 +1,6 @@
 ---
 title: "Postgres in CI doesn't need to survive a crash"
-description: 'Turn off fsync, synchronous_commit and full_page_writes on a throwaway CI Postgres with ALTER SYSTEM, on any runner. Our tests went from 6.0 to 4.7 minutes.'
+description: "A CI test database is thrown away after every job, so it doesn't need crash safety. Turning it off cut our Django test stage from 6.0 to 4.7 minutes."
 pubDate: '2026-12-04'
 tags: ['postgresql', 'django', 'testing', 'ci']
 ---
