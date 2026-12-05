@@ -2,7 +2,7 @@
 
 Read this before changing anything that affects search: `<head>`, structured data, the sitemap, robots, headers, redirects, URLs, titles or descriptions.
 
-Last updated: 2026-11-15.
+Last updated: 2026-12-05.
 
 ## Where things stand
 
@@ -109,12 +109,25 @@ Not baselined: tag pages (the `noindex` on thin ones), and Core Web Vitals (no P
 - `aws` and `security` have 2 posts each, so they have `noindex` and aren't in the sitemap. Google found them through links on the posts. They should move to "Excluded by noindex" once crawled.
 - `cognito` (4), `drf` (3) and `sso` (6) can be indexed and are in the sitemap. They're just waiting to be crawled. If they're still not indexed in December, request indexing for them in Search Console.
 
+### Search Console, second snapshot (data to 2026-11-30, exported 2026-12-05)
+
+37 pages were indexed and 10 weren't. Impressions jumped to about 90 a day on 26–27 November, then settled at about 20–40 a day. Over 3 months: 652 impressions, 4 clicks, average position 37.
+
+- Every post published before December is indexed, and so are `/`, `/blog/`, `/about/` and `/projects/`. Home was recrawled on 2026-11-25, after the redesign. Its main heading is now the name instead of the old tagline.
+- These sitemap pages aren't indexed:
+  - The three posts from 2–4 December, which came after the export's data.
+  - The tag pages `cognito`, `drf`, `sso` and `security`. `security` now has 3 or more posts, so it can be indexed and is in the sitemap.
+  - Request indexing for all seven through URL inspection.
+- 12 thin tag pages are still indexed even though they're out of the sitemap: `access-control`, `azure`, `developer-tooling`, `docker`, `e2e-testing`, `engineering-judgment`, `okta`, `opensearch`, `playwright`, `shell`, `testing` and `uv`. Google last crawled all of them on 3–5 November, before the `noindex`. They should move to "Excluded by noindex" once recrawled. If they're still indexed in January, check one with URL inspection.
+- Page with redirect: 6 pages, up from 5. The new one is probably `/favicon.ico`, which now redirects.
+- Drift compare on 2026-12-05 showed only expected changes: the redesigned home headings, the About description and the DRF title. The baselines still describe the old home page.
+
 ## What could be next
 
 In priority order:
 
-1. **Drift compare** on the three baselined pages, to confirm the latest deploy changed only what it should.
-2. **Search Console data, from about late November 2026.** Check which pages are indexed and which queries bring traffic, then improve titles and descriptions based on that. Use `/seo google` (needs a Google API service account) or the Search Console website. This should decide most content work from here.
+1. **Re-baseline drift** for the three pages, so the redesigned home page stops showing up as a change.
+2. **Search Console performance data** (Queries and Pages exports). Check which pages are indexed and which queries bring traffic, then improve titles and descriptions based on that. Use `/seo google` (needs a Google API service account) or the Search Console website. This should decide most content work from here.
    - Open question: several posts are republished copies, set with `canonicalUrl`, from HackerNoon or dev.to. Search Console shows which version Google treats as the original.
 3. **SSO series order.** The overview post `django-enterprise-sso-with-aws-cognito` is part 6. If it's really the introduction, making it part 1 gives the series a better starting point. Ask the user first.
 4. **Weak related link.** Okta SSO links to the OpenSearch migration only because both are tagged `security`. The user may want to retag one of them.
