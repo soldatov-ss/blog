@@ -1,6 +1,6 @@
 ---
 name: publish-article
-description: Publish a draft article: add it to the blog with SEO front matter, push, cross-post to dev.to, and write a LinkedIn post.
+description: Publish a draft article: add it to the blog with SEO front matter, push, cross-post to dev.to, update the GitHub profile README, and write a LinkedIn post.
 disable-model-invocation: true
 argument-hint: <path to draft .md>
 ---
@@ -51,6 +51,18 @@ Write a short post in the user's voice: plain and factual, no hype, no emoji, no
 > \<2–3 sentences: the idea and the concrete result or number\>.
 >
 > https://serhiisoldatov.dev/blog/\<slug\>/
+
+## 5. GitHub profile README
+
+The profile README is `/Users/serhii/Projects/soldatov-ss/README.md` (repo `soldatov-ss/soldatov-ss`). Replace the list under `## 📝 Latest Blog Posts` with the 5 newest posts by `pubDate`, newest first, using each post's current `title`. One line per post, each ending in `\` except the last:
+
+```
+[Title](https://serhiisoldatov.dev/blog/<slug>/)\
+```
+
+Leave the rest of the README alone, including the SSO series section. Stage only `README.md` (the repo has an untracked `.idea/`), commit as `List latest posts`, then `git pull --rebase` and `git push`.
+
+Done when `git status` there shows the branch up to date with `origin/main`.
 
 ## Report
 
