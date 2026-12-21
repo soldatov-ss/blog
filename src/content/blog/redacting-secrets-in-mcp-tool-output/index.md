@@ -1,6 +1,6 @@
 ---
 title: 'Whack-a-mole with secrets in an MCP answer'
-description: "How I kept secrets out of an MCP tool's answers with name, shape and URL rules, why that list never ends, and why sending less beats hiding more."
+description: 'Hiding secrets in MCP tool output: name rules hide usage counts, shape rules miss URLs, and the list never ends. Send less first, hide second.'
 pubDate: '2026-12-21'
 tags: ['mcp', 'ai-agents', 'security', 'python']
 ---
