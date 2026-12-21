@@ -49,8 +49,9 @@ function unwrap(md) {
 
 // Site-relative links (/blog/x/) would point at dev.to; make them absolute.
 const body =
-	unwrap(match[2]).replace(/\]\((\/[^)\s]*)\)/g, (_, path) => `](${SITE}${path})`).trim() +
-	`\n\n---\n\n*Originally published at [serhiisoldatov.dev](${url}).*\n`;
+	unwrap(match[2])
+		.replace(/\]\((\/[^)\s]*)\)/g, (_, path) => `](${SITE}${path})`)
+		.trim() + `\n\n---\n\n*Originally published at [serhiisoldatov.dev](${url}).*\n`;
 
 // dev.to tags: at most 4, lowercase letters and digits only.
 const tags = (tagArg ? tagArg.split(',') : data.tags)
