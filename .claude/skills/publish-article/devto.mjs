@@ -30,9 +30,26 @@ const url = `${SITE}/blog/${slug}/`;
 const relativeImages = [...match[2].matchAll(/!\[[^\]]*\]\((?!https?:)([^)\s]+)/g)].map((m) => m[1]);
 if (relativeImages.length) fail(`relative images need absolute URLs first: ${relativeImages.join(', ')}`);
 
+// dev.to renders a single newline as <br>; join hard-wrapped lines outside code fences.
+const BLOCK_START = /^\s*([-*+]\s|\d+\.\s|#|>|\||```|$)/;
+function unwrap(md) {
+	const out = [];
+	let fenced = false;
+	for (const line of md.split('\n')) {
+		const prev = out.at(-1);
+		if (/^\s*```/.test(line)) fenced = !fenced;
+		else if (!fenced && prev && !/^\s*(#|\||```)/.test(prev) && !BLOCK_START.test(line)) {
+			out[out.length - 1] = `${prev} ${line.trim()}`;
+			continue;
+		}
+		out.push(line);
+	}
+	return out.join('\n');
+}
+
 // Site-relative links (/blog/x/) would point at dev.to; make them absolute.
 const body =
-	match[2].replace(/\]\((\/[^)\s]*)\)/g, (_, path) => `](${SITE}${path})`).trim() +
+	unwrap(match[2]).replace(/\]\((\/[^)\s]*)\)/g, (_, path) => `](${SITE}${path})`).trim() +
 	`\n\n---\n\n*Originally published at [serhiisoldatov.dev](${url}).*\n`;
 
 // dev.to tags: at most 4, lowercase letters and digits only.
